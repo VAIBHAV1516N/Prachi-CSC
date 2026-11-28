@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #faf8f4;
+    --ink: #12151c;
+    --cobalt: #16429b;
+    --saffron: #d95a15;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+/* Custom subtle architectural grid & grain texture (zero AI glow slop) */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 21, 28, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 21, 28, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* React Bits ShinyText keyframe */
+@keyframes shine {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.animate-shine {
+  animation: shine 4.5s linear infinite;
+}
+
+/* Marquee smooth horizontal scroll */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-shine {
+    animation: none;
+  }
+}
+
+/* Crisp custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2efe8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5bfb2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e9788;
+}
