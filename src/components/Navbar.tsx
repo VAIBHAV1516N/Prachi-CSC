@@ -2,6 +2,7 @@ import { MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { buildWhatsAppLink, SHOP_INFO, type Lang } from '../data/shopInfo';
+import { BrandLogo } from './BrandLogo';
 import { Magnet } from './reactbits/Magnet';
 
 interface NavbarProps {
@@ -61,35 +62,50 @@ export function Navbar({ lang, onLangChange }: NavbarProps) {
         aria-label="Primary Navigation"
         className="border-b border-ink/10 bg-paper/85 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Custom Brand Mark */}
-          <a href="#top" className="group flex items-center gap-3 focus:outline-none">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-ink/15 bg-white shadow-hairline transition-transform duration-300 group-hover:-rotate-3">
-              <svg
-                viewBox="0 0 36 36"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                aria-hidden="true"
-              >
-                <rect x="4" y="4" width="12" height="12" rx="3" fill="#16429B" />
-                <rect x="20" y="4" width="12" height="12" rx="6" fill="#D95A15" />
-                <rect x="4" y="20" width="12" height="12" rx="3" fill="#12151C" />
-                <path
-                  d="M21 26H31M26 21V31"
-                  stroke="#16429B"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+          {/* Custom Editorial Brand Lockup */}
+          <a
+            href="#top"
+            className="group flex min-w-0 items-center gap-2 rounded-xl py-0.5 pr-1 focus:outline-none sm:gap-3 sm:pr-2"
+          >
+            {/* CSC & Citizen Service Emblem */}
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-civic-cobalt/20 bg-white shadow-hairline transition-all duration-300 group-hover:scale-105 group-hover:border-civic-cobalt/45 sm:h-11 sm:w-11">
+              <BrandLogo className="h-8 w-8 sm:h-9 sm:w-9" />
             </div>
-            <div className="leading-tight">
-              <span className="block font-display text-base font-bold tracking-tight text-ink sm:text-lg">
-                {SHOP_INFO.name[lang]}
-              </span>
-              <span className="block text-[11px] font-medium text-ink-muted">
-                {lang === 'en' ? 'प्राची ऑनलाईन सर्व्हिसेस · Ghodgaon' : 'Prachi Online Services · घोडगाव'}
-              </span>
+
+            <div className="min-w-0 leading-none">
+              {lang === 'en' ? (
+                <div className="flex items-baseline gap-1 whitespace-nowrap sm:gap-1.5">
+                  <span className="font-display text-[15px] font-extrabold tracking-tight text-ink sm:text-[21px]">
+                    Prachi
+                  </span>
+                  <span className="font-serif text-[18px] font-normal italic text-civic-cobalt transition-colors duration-300 group-hover:text-civic-saffron sm:text-[25px]">
+                    Online
+                  </span>
+                  <span className="font-display text-[15px] font-bold tracking-tight text-ink sm:text-[20px]">
+                    Services
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-baseline gap-1 whitespace-nowrap font-display text-[15px] font-bold tracking-tight sm:text-[20px]">
+                  <span className="text-ink">प्राची</span>
+                  <span className="text-civic-cobalt transition-colors duration-300 group-hover:text-civic-saffron">
+                    ऑनलाईन
+                  </span>
+                  <span className="text-ink">सर्व्हिसेस</span>
+                </div>
+              )}
+
+              <div className="mt-1 flex items-center gap-2">
+                <span className="truncate text-[10px] font-medium text-ink-muted sm:text-[11px]">
+                  {lang === 'en'
+                    ? 'प्राची ऑनलाईन सर्व्हिसेस · Ghodgaon'
+                    : 'Prachi Online Services · घोडगाव'}
+                </span>
+                <span className="hidden items-center rounded border border-civic-saffron/25 bg-orange-50/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-civic-saffron sm:inline-flex">
+                  CSC · SBI CSP
+                </span>
+              </div>
             </div>
           </a>
 
@@ -107,7 +123,7 @@ export function Navbar({ lang, onLangChange }: NavbarProps) {
           </div>
 
           {/* Right Controls: Language Toggle + WhatsApp */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             {/* Animated EN / मराठी Switch */}
             <div
               role="group"
@@ -121,7 +137,7 @@ export function Navbar({ lang, onLangChange }: NavbarProps) {
                     key={code}
                     type="button"
                     onClick={() => onLangChange(code)}
-                    className={`relative z-10 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    className={`relative z-10 rounded-full px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-xs ${
                       active ? 'text-white' : 'text-ink-soft hover:text-ink'
                     }`}
                   >
@@ -154,7 +170,7 @@ export function Navbar({ lang, onLangChange }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle Menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ink/15 bg-white text-ink lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-ink/15 bg-white text-ink sm:h-9 sm:w-9 lg:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>

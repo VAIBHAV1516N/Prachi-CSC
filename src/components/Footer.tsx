@@ -1,4 +1,5 @@
 import { SHOP_INFO, type Lang } from '../data/shopInfo';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   lang: Lang;
@@ -10,13 +11,20 @@ export function Footer({ lang }: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 border-b border-white/10 pb-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <h2 className="font-display text-xl font-bold text-white">
-              {SHOP_INFO.name[lang]}
-            </h2>
-            <p className="mt-1 font-mono text-xs text-slate-400">
-              {lang === 'en' ? 'प्राची ऑनलाईन सर्व्हिसेस' : 'Prachi Online Services'} ·{' '}
-              {SHOP_INFO.proprietor[lang]}
-            </p>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-hairline">
+                <BrandLogo className="h-8 w-8" />
+              </div>
+              <div>
+                <h2 className="font-display text-xl font-bold text-white">
+                  {SHOP_INFO.name[lang]}
+                </h2>
+                <p className="font-mono text-xs text-slate-400">
+                  {lang === 'en' ? 'प्राची ऑनलाईन सर्व्हिसेस' : 'Prachi Online Services'} ·{' '}
+                  {SHOP_INFO.proprietor[lang]}
+                </p>
+              </div>
+            </div>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">
               {SHOP_INFO.address[lang]}
             </p>
